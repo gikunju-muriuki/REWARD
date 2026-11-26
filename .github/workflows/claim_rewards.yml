@@ -4,7 +4,7 @@ on:
   schedule:
     # Runs everyday at 17:10 EAT
     - cron: '10 14 * * *'
-  workflow_dispatch: 
+  workflow_dispatch:
 
 jobs:
   claim-rewards:
@@ -27,4 +27,5 @@ jobs:
       - name: Run Reward Claiming Script
         env:
           STEEM_POSTING_KEY: ${{ secrets.STEEM_POSTING_KEY }}
+          STEEM_ACTIVE_KEY: ${{ secrets.STEEM_ACTIVE_KEY }}
         run: python claim_rewards.py
